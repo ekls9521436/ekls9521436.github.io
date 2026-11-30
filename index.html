@@ -36,7 +36,7 @@
       max-width: 440px;
       background: var(--card);
       border-radius: 20px;
-      padding: 28px 22px 24px;
+      padding: 24px 22px 22px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
       text-align: center;
       height: fit-content;
@@ -66,9 +66,9 @@
     }
     /* 大頭貼區塊 */
     .avatar-wrap {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 14px;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, #006837, #73ae43);
@@ -84,16 +84,16 @@
     }
     /* 標題與自我介紹 */
     h1 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-size: 21px;
       font-weight: 800;
       color: #111;
       letter-spacing: 0.5px;
     }
     .bio {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-size: 13.5px;
-      line-height: 1.7;
+      line-height: 1.65;
       color: var(--muted);
     }
     .bio strong {
@@ -105,7 +105,7 @@
       display: flex;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .social-link {
       width: 38px;
@@ -130,10 +130,10 @@
       height: 19px;
       fill: currentColor;
     }
-    /* 聯絡按鈕區（白底綠框） */
+    /* 聯絡與物件按鈕區（白底綠框） */
     .contact-group {
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
     .outline-btn {
       display: flex;
@@ -141,7 +141,7 @@
       justify-content: center;
       position: relative;
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 16px;
       background: #ffffff;
       color: var(--primary);
       border: 1.5px solid #8fc174;
@@ -159,33 +159,36 @@
     .outline-btn .icon-badge {
       position: absolute;
       left: 14px;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
     .icon-phone {
-      background: #eef6f1;
-      color: var(--primary);
+      background: #006837;
     }
     .icon-line {
       background: #06c755;
-      color: #ffffff;
+    }
+    .icon-house {
+      background: #73ae43;
     }
     /* 分隔線 */
     .divider {
       height: 3px;
       background: var(--accent-green);
       border-radius: 2px;
-      margin: 18px 0;
+      margin: 14px 0;
       opacity: 0.85;
     }
-    /* 工具與物件按鈕區（綠底白字） */
+    /* 工具按鈕區（綠底白字） */
     .tool-group {
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
     .solid-btn {
       display: flex;
@@ -193,7 +196,7 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 16px;
       background: var(--accent-green);
       color: #ffffff;
       border-radius: 12px;
@@ -215,16 +218,9 @@
       opacity: 0.92;
       margin-top: 2px;
     }
-    .solid-btn.secondary {
-      background: var(--primary);
-      box-shadow: 0 3px 10px rgba(0, 104, 55, 0.2);
-    }
-    .solid-btn.secondary:hover {
-      background: #00522b;
-    }
     /* 底部版權 */
     .footer {
-      margin-top: 24px;
+      margin-top: 20px;
       font-size: 11.5px;
       color: #888;
       line-height: 1.6;
@@ -272,7 +268,8 @@
       "https://www.facebook.com/cclin.realty",
       "https://www.youtube.com/@cclin_realty",
       "https://vocus.cc/salon/cclin_realty",
-      "https://www.myhousingex.com.tw/agents/8LXXWRGR"
+      "https://www.myhousingex.com.tw/agents/8LXXWRGR",
+      "https://e68.hbhousing.com.tw/index.php?page=1&broker=A813A068#House_List"
     ]
   }
   </script>
@@ -283,7 +280,7 @@
       <button type="button" class="share-btn" onclick="sharePage()">🔗 分享名片</button>
     </div>
 
-    <!-- 大頭貼：上傳圖片並命名為 avatar.jpg 即可自動顯示；若尚未上傳會自動顯示住商綠底 CC 縮寫 -->
+    <!-- 大頭貼（保留原住展雜誌經紀人專頁連結） -->
     <a href="https://www.myhousingex.com.tw/agents/8LXXWRGR" target="_blank" rel="noopener" style="text-decoration:none;">
       <div class="avatar-wrap">
         <img src="avatar.jpg" alt="林佳麒 C.C.LIN｜Go找房" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23006837%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>CC</text></svg>';">
@@ -317,26 +314,38 @@
       </a>
     </div>
 
-    <!-- 聯絡方式按鈕 -->
+    <!-- 聯絡方式與物件總覽按鈕 -->
     <div class="contact-group">
       <a href="https://ekls9521436.github.io/call/" class="outline-btn">
         <span class="icon-badge icon-phone">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
         </span>
         0968-783-477
       </a>
 
       <a href="https://line.me/ti/p/%40745lpuie" target="_blank" rel="noopener" class="outline-btn">
         <span class="icon-badge icon-line">
-          <span style="font-size:10px; font-weight:900; letter-spacing:-0.5px;">LINE</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
         </span>
         LINE 即時回覆
+      </a>
+
+      <a href="https://e68.hbhousing.com.tw/index.php?page=1&broker=A813A068#House_List" target="_blank" rel="noopener" class="outline-btn">
+        <span class="icon-badge icon-house">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20h7"/>
+            <circle cx="16.5" cy="16.5" r="3.5"/>
+            <path d="M19 19l2.5 2.5"/>
+          </svg>
+        </span>
+        Go找房｜物件總覽
       </a>
     </div>
 
     <div class="divider"></div>
 
-    <!-- 小工具與物件專頁 -->
+    <!-- 便捷小工具 -->
     <div class="tool-group">
       <a href="https://ekls9521436.github.io/rent-tax/" class="solid-btn">
         <span class="btn-title">租金扣繳與稅金計算機</span>
@@ -347,13 +356,6 @@
         <span class="btn-title">房貸月付金即時試算表</span>
         <span class="btn-sub">便捷小工具</span>
       </a>
-
-      <!-- 暫時隱藏在售物件專頁
-      <a href="https://www.myhousingex.com.tw/agents/8LXXWRGR" target="_blank" rel="noopener" class="solid-btn secondary">
-        <span class="btn-title">精選在售物件與服務專頁</span>
-        <span class="btn-sub">住商不動產 建國民生加盟店</span>
-      </a>
-      -->
     </div>
 
     <div class="footer">
