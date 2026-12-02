@@ -8,7 +8,6 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23006837'/><text x='50' y='65' font-family='sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'>CC</text></svg>">
   <meta name="description" content="北市中山區房仲｜林佳麒 C.C.LIN（CCLIN / 小C）。深耕台北市中山區，陪你從看屋、算行情到談個好價格。中山區買賣交給小C，讓成家這件事變簡單。">
 
-  <!-- Open Graph 社群分享預覽設定（LINE / Facebook） -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="林佳麒 C.C.LIN｜住商不動產">
   <meta property="og:title" content="林佳麒 C.C.LIN｜住商不動產｜Go找房">
@@ -51,12 +50,7 @@
       text-align: center;
       height: fit-content;
     }
-    /* 頂部操作列 */
-    .top-bar {
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 4px;
-    }
+    .top-bar { display: flex; justify-content: flex-end; margin-bottom: 4px; }
     .share-btn {
       background: #f0f5f2;
       color: var(--primary);
@@ -71,10 +65,7 @@
       gap: 4px;
       transition: background 0.2s;
     }
-    .share-btn:hover {
-      background: #e1eee7;
-    }
-    /* 大頭貼區塊 */
+    .share-btn:hover { background: #e1eee7; }
     .avatar-wrap {
       width: 92px;
       height: 92px;
@@ -92,31 +83,10 @@
       background: #006837;
       display: block;
     }
-    /* 標題與自我介紹 */
-    h1 {
-      margin: 0 0 8px;
-      font-size: 21px;
-      font-weight: 800;
-      color: #111;
-      letter-spacing: 0.5px;
-    }
-    .bio {
-      margin: 0 0 16px;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
-    .bio strong {
-      color: var(--primary);
-      font-weight: 700;
-    }
-    /* 社群圖示列 */
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
+    h1 { margin: 0 0 8px; font-size: 21px; font-weight: 800; color: #111; letter-spacing: 0.5px; }
+    .bio { margin: 0 0 16px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+    .bio strong { color: var(--primary); font-weight: 700; }
+    .socials { display: flex; justify-content: center; gap: 16px; margin-bottom: 18px; }
     .social-link {
       width: 38px;
       height: 38px;
@@ -130,21 +100,9 @@
       transition: all 0.2s ease;
       border: 1px solid #e0ece5;
     }
-    .social-link:hover {
-      background: var(--primary);
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-    .social-link svg {
-      width: 19px;
-      height: 19px;
-      fill: currentColor;
-    }
-    /* 聯絡與物件按鈕區（白底綠框） */
-    .contact-group {
-      display: grid;
-      gap: 10px;
-    }
+    .social-link:hover { background: var(--primary); color: #ffffff; transform: translateY(-2px); }
+    .social-link svg { width: 19px; height: 19px; fill: currentColor; }
+    .contact-group { display: grid; gap: 10px; }
     .outline-btn {
       display: flex;
       align-items: center;
@@ -161,11 +119,7 @@
       font-weight: 700;
       transition: all 0.2s ease;
     }
-    .outline-btn:hover {
-      background: #f4faf1;
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
+    .outline-btn:hover { background: #f4faf1; border-color: var(--primary); transform: translateY(-1px); }
     .outline-btn .icon-badge {
       position: absolute;
       left: 14px;
@@ -178,28 +132,37 @@
       color: #ffffff;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
-    .icon-phone {
-      background: #006837;
+    .icon-phone { background: #006837; }
+    .icon-line { background: #06c755; }
+    .icon-house { background: #73ae43; }
+
+    .divider { height: 3px; background: var(--accent-green); border-radius: 2px; margin: 14px 0; opacity: 0.85; }
+
+    details.tools-accordion { width: 100%; }
+    details.tools-accordion > summary {
+      list-style: none;
+      width: 100%;
+      padding: 12px 16px;
+      background: #f0f7f3;
+      color: var(--primary);
+      border: 1.5px solid #bfe0cc;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s, border-color 0.2s;
     }
-    .icon-line {
-      background: #06c755;
-    }
-    .icon-house {
-      background: #73ae43;
-    }
-    /* 分隔線 */
-    .divider {
-      height: 3px;
-      background: var(--accent-green);
-      border-radius: 2px;
-      margin: 14px 0;
-      opacity: 0.85;
-    }
-    /* 工具按鈕區（綠底白字） */
-    .tool-group {
-      display: grid;
-      gap: 10px;
-    }
+    details.tools-accordion > summary::-webkit-details-marker { display: none; }
+    details.tools-accordion > summary:hover { background: #e4f2ea; border-color: var(--primary); }
+    .tools-accordion-left { display: flex; align-items: center; gap: 6px; }
+    .tools-accordion-sub { font-size: 11.5px; font-weight: 600; color: #4f7a61; }
+    .accordion-arrow { font-size: 12px; transition: transform 0.25s ease; }
+    details.tools-accordion[open] .accordion-arrow { transform: rotate(180deg); }
+    .tool-group { display: grid; gap: 10px; margin-top: 10px; }
     .solid-btn {
       display: flex;
       flex-direction: column;
@@ -214,28 +177,82 @@
       transition: all 0.2s ease;
       box-shadow: 0 3px 10px rgba(115, 174, 67, 0.22);
     }
-    .solid-btn:hover {
-      background: var(--accent-green-hover);
+    .solid-btn:hover { background: var(--accent-green-hover); transform: translateY(-1px); }
+    .solid-btn .btn-title { font-size: 15.5px; font-weight: 700; letter-spacing: 0.3px; }
+    .solid-btn .btn-sub { font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
+
+    .feed-section { margin-top: 18px; text-align: left; }
+    .feed-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .feed-header h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #1f2d24;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .feed-hint {
+      font-size: 11px;
+      color: #6b7d72;
+      background: #f1f5f3;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .feed-list { display: flex; flex-direction: column; gap: 9px; }
+    .feed-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+    }
+    .feed-card:hover {
+      border-color: var(--accent-green);
+      background: #fafdfb;
       transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 104, 55, 0.06);
     }
-    .solid-btn .btn-title {
-      font-size: 15.5px;
+    .feed-thumb {
+      width: 92px;
+      height: 69px;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1a3326;
+    }
+    .feed-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .feed-body { flex: 1; min-width: 0; }
+    .feed-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .feed-badge {
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: #ffffff;
+      line-height: 1.2;
     }
-    .solid-btn .btn-sub {
-      font-size: 11.5px;
-      opacity: 0.92;
-      margin-top: 2px;
+    .feed-badge.yt { background: #d93025; }
+    .feed-badge.vocus { background: #006837; }
+    .feed-badge.myhousing { background: #c4161c; }
+    .feed-date { font-size: 11px; color: #888888; font-weight: 500; }
+    .feed-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #222222;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    /* 底部版權 */
-    .footer {
-      margin-top: 20px;
-      font-size: 11.5px;
-      color: #888;
-      line-height: 1.6;
-    }
-    /* 複製成功提示框 */
+    .footer { margin-top: 20px; font-size: 11.5px; color: #888; line-height: 1.6; }
     .toast {
       position: fixed;
       bottom: 24px;
@@ -250,23 +267,28 @@
       pointer-events: none;
       transition: opacity 0.3s;
     }
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
+    "@id": "https://ekls9521436.github.io/#agent",
     "name": "林佳麒 C.C.LIN",
     "alternateName": ["CCLIN", "cclin", "C.C.LIN", "C.C. Lin", "小C", "Go找房"],
     "jobTitle": "不動產經紀營業員",
+    "identifier": "(108)登字第352811號",
     "worksFor": {
       "@type": "Organization",
-      "name": "住商不動產 建國民生加盟店"
+      "name": "住商不動產 建國民生加盟店 / 豐陞不動產仲介經紀有限公司"
+    },
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "台北市中山區"
     },
     "address": {
       "@type": "PostalAddress",
+      "addressCountry": "TW",
       "addressLocality": "中山區",
       "addressRegion": "台北市",
       "streetAddress": "建國北路二段107號"
@@ -291,10 +313,9 @@
       <button type="button" class="share-btn" onclick="sharePage()">🔗 分享名片</button>
     </div>
 
-    <!-- 大頭貼（保留原住展雜誌經紀人專頁連結） -->
     <a href="https://www.myhousingex.com.tw/agents/8LXXWRGR" target="_blank" rel="noopener" style="text-decoration:none;">
       <div class="avatar-wrap">
-        <img src="avatar.jpg" alt="林佳麒 C.C.LIN｜Go找房" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23006837%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>CC</text></svg>';">
+        <img src="https://ekls9521436.github.io/avatar.jpg" alt="林佳麒 C.C.LIN｜Go找房" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23006837%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22white%22 text-anchor='middle'>CC</text></svg>';">
       </div>
     </a>
 
@@ -305,27 +326,21 @@
       中山區買賣交給小C，讓成家這件事變簡單。
     </p>
 
-    <!-- 四大社群平台連結 -->
     <div class="socials">
-      <!-- Instagram -->
       <a href="https://www.instagram.com/cclin_realty" target="_blank" rel="noopener" class="social-link" aria-label="Instagram" title="Instagram">
         <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
       </a>
-      <!-- Facebook -->
       <a href="https://www.facebook.com/cclin.realty" target="_blank" rel="noopener" class="social-link" aria-label="Facebook" title="Facebook">
         <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
       </a>
-      <!-- YouTube -->
       <a href="https://www.youtube.com/@cclin_realty" target="_blank" rel="noopener" class="social-link" aria-label="YouTube" title="YouTube">
         <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
       </a>
-      <!-- 方格子 Vocus 專欄 -->
       <a href="https://vocus.cc/salon/cclin_realty" target="_blank" rel="noopener" class="social-link" aria-label="方格子房產稅務專欄" title="方格子房產稅務專欄">
         <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
       </a>
     </div>
 
-    <!-- 聯絡方式與物件總覽按鈕 -->
     <div class="contact-group">
       <a href="https://ekls9521436.github.io/call/" class="outline-btn">
         <span class="icon-badge icon-phone">
@@ -356,17 +371,32 @@
 
     <div class="divider"></div>
 
-    <!-- 便捷小工具 -->
-    <div class="tool-group">
-      <a href="https://ekls9521436.github.io/rent-tax/" class="solid-btn">
-        <span class="btn-title">租金扣繳與稅金計算機</span>
-        <span class="btn-sub">便捷小工具</span>
-      </a>
+    <details class="tools-accordion">
+      <summary>
+        <span class="tools-accordion-left">
+          <span>🧮 便捷小工具</span>
+          <span class="tools-accordion-sub">（房貸／租金扣繳試算）</span>
+        </span>
+        <span class="accordion-arrow">▼</span>
+      </summary>
+      <div class="tool-group">
+        <a href="https://ekls9521436.github.io/rent-tax/" class="solid-btn">
+          <span class="btn-title">租金扣繳與稅金計算機</span>
+          <span class="btn-sub">便捷小工具</span>
+        </a>
+        <a href="https://ekls9521436.github.io/loan/" class="solid-btn">
+          <span class="btn-title">房貸月付金即時試算表</span>
+          <span class="btn-sub">便捷小工具</span>
+        </a>
+      </div>
+    </details>
 
-      <a href="https://ekls9521436.github.io/loan/" class="solid-btn">
-        <span class="btn-title">房貸月付金即時試算表</span>
-        <span class="btn-sub">便捷小工具</span>
-      </a>
+    <div class="feed-section" id="feed-section">
+      <div class="feed-header">
+        <h2>📌 最新市場觀點與影音</h2>
+        <span class="feed-hint">全平台同步更新</span>
+      </div>
+      <div class="feed-list" id="feed-list"></div>
     </div>
 
     <div class="footer">
@@ -395,6 +425,116 @@
         });
       }
     }
+
+    var FALLBACK_THUMB = "data:image/svg+xml;utf8," + encodeURIComponent(
+      "<svg xmlns='http://www.w3.org/2000/svg' width='320' height='240' viewBox='0 0 320 240'>" +
+      "<rect width='320' height='240' fill='#006837'/>" +
+      "<circle cx='280' cy='40' r='70' fill='#73ae43' opacity='0.25'/>" +
+      "<text x='160' y='112' font-family='sans-serif' font-size='22' font-weight='bold' fill='white' text-anchor='middle'>Go找房｜林佳麒</text>" +
+      "<text x='160' y='144' font-family='sans-serif' font-size='14' fill='#cfe8d8' text-anchor='middle'>中山區行情與稅務觀點</text>" +
+      "</svg>"
+    );
+
+    function formatDateStr(dateStr) {
+      var d = new Date(dateStr);
+      if (isNaN(d.getTime())) return '';
+      var mm = String(d.getMonth() + 1).padStart(2, '0');
+      var dd = String(d.getDate()).padStart(2, '0');
+      return mm + '/' + dd;
+    }
+
+    function extractYtThumb(item) {
+      if (item.link) {
+        var match = item.link.match(/(?:v=|\/shorts\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        if (match && match[1]) {
+          return 'https://i.ytimg.com/vi/' + match[1] + '/hqdefault.jpg';
+        }
+      }
+      if (item.thumbnail && item.thumbnail.indexOf('http') === 0) return item.thumbnail;
+      return FALLBACK_THUMB;
+    }
+
+    function renderFeeds(items) {
+      var listEl = document.getElementById('feed-list');
+      var html = '';
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        html +=
+          '<a href="' + it.link + '" target="_blank" rel="noopener" class="feed-card">' +
+            '<div class="feed-thumb">' +
+              '<img src="' + it.thumb + '" referrerpolicy="no-referrer" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_THUMB + '\';">' +
+            '</div>' +
+            '<div class="feed-body">' +
+              '<div class="feed-meta">' +
+                '<span class="feed-badge ' + it.source + '">' + it.badge + '</span>' +
+                '<span class="feed-date">' + it.date + '</span>' +
+              '</div>' +
+              '<div class="feed-title">' + it.title + '</div>' +
+            '</div>' +
+          '</a>';
+      }
+      listEl.innerHTML = html;
+    }
+
+    var staticArticles = [
+      {
+        source: 'myhousing',
+        badge: '住展觀點',
+        title: '林佳麒(C.C.LIN)｜住展找房專家觀點與稅務解析 →',
+        link: 'https://www.myhousingex.com.tw/agents/8LXXWRGR',
+        date: '專欄',
+        thumb: FALLBACK_THUMB
+      },
+      {
+        source: 'vocus',
+        badge: '方格子',
+        title: '台北市中山區實價行情與房產資產實驗室 →',
+        link: 'https://vocus.cc/salon/cclin_realty',
+        date: '深度文章',
+        thumb: FALLBACK_THUMB
+      }
+    ];
+
+    function loadLatestFeeds() {
+      fetch('https://ekls9521436.github.io/feeds.json?t=' + Math.floor(Date.now() / 600000))
+        .then(function(r) {
+          if (!r.ok) throw new Error('no_feeds_json');
+          return r.json();
+        })
+        .then(function(jsonItems) {
+          if (Array.isArray(jsonItems) && jsonItems.length > 0) {
+            renderFeeds(jsonItems.slice(0, 3));
+            return;
+          }
+          throw new Error('empty_feeds_json');
+        })
+        .catch(function() {
+          var ytRss = encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=UCfksNT92F2eIHlO9TDTorvg');
+          fetch('https://api.rss2json.com/v1/api.json?rss_url=' + ytRss)
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+              var ytList = [];
+              if (data.status === 'ok' && data.items) {
+                ytList = data.items.slice(0, 2).map(function(item) {
+                  return {
+                    source: 'yt',
+                    badge: 'YouTube',
+                    title: item.title.trim(),
+                    link: item.link,
+                    date: formatDateStr(item.pubDate),
+                    thumb: extractYtThumb(item)
+                  };
+                });
+              }
+              renderFeeds(ytList.concat(staticArticles).slice(0, 4));
+            })
+            .catch(function() {
+              renderFeeds(staticArticles);
+            });
+        });
+    }
+
+    loadLatestFeeds();
   </script>
 </body>
 </html>
