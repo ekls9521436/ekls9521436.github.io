@@ -494,7 +494,53 @@
         thumb: FALLBACK_THUMB
       }
     ];
+// 同主題去重 + 避免同一平台連續洗版（輪替優先）
+    function getDiversifiedFeeds(items, limit) {
+      // 1. 先把「同主題」的不同平台文章合併成一組
+      var groups = [];
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var cleanTitle = (it.title || '')
+          .replace(/^【[^】]+】/, '')
+          .replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, '');
+        var key = cleanTitle.slice(0, 8); // 取前8個關鍵字比對同主題
 
+        var foundGroup = null;
+        for (var g = 0; g < groups.length; g++) {
+          if (key && groups[g].key === key) {
+            foundGroup = groups[g];
+            break;
+          }
+        }
+        if (foundGroup) {
+          foundGroup.variants.push(it);
+        } else {
+          groups.push({ key: key || ('unique_' + i), variants: [it] });
+        }
+      }
+
+      // 2. 從每個主題組挑一篇，優先選「跟上一格不同平台」的版本
+      var result = [];
+      var lastSource = '';
+      for (var j = 0; j < groups.length && result.length < limit; j++) {
+        var variants = groups[j].variants;
+        var chosen = variants[0]; // 預設拿最新的一篇
+
+        // 如果有其他平台版本，且能錯開上一格的平台，就優先選它
+        if (variants.length > 1 && chosen.source === lastSource) {
+          for (var v = 1; v < variants.length; v++) {
+            if (variants[v].source !== lastSource) {
+              chosen = variants[v];
+              break;
+            }
+          }
+        }
+        result.push(chosen);
+        lastSource = chosen.source;
+      }
+      return result;
+    }
+  
     function loadLatestFeeds() {
       fetch('https://ekls9521436.github.io/feeds.json?t=' + Math.floor(Date.now() / 600000))
         .then(function(r) {
@@ -503,7 +549,7 @@
         })
         .then(function(jsonItems) {
           if (Array.isArray(jsonItems) && jsonItems.length > 0) {
-            renderFeeds(jsonItems.slice(0, 3));
+            renderFeeds(getDiversifiedFeeds(jsonItems, 3));
             return;
           }
           throw new Error('empty_feeds_json');
