@@ -269,6 +269,7 @@
     "description": "台北市中山區房仲 CCLIN 林佳麒，專注中山區不動產買賣、實價行情評估、租賃與稅務解析。",
     "jobTitle": "不動產經紀營業員",
     "identifier": "(108)登字第352811號",
+    "priceRange": "房仲服務諮詢",
     "knowsAbout": [
       "台北市中山區房地產",
       "合江街生活圈",
@@ -289,7 +290,8 @@
       "addressCountry": "TW",
       "addressLocality": "中山區",
       "addressRegion": "台北市",
-      "streetAddress": "建國北路二段107號"
+      "streetAddress": "建國北路二段107號",
+      "postalCode": "104"
     },
     "telephone": "+886-968-783-477",
     "url": "https://ekls9521436.github.io/",
@@ -406,6 +408,21 @@
   <div class="toast" id="toast">已複製名片網址，可直接貼上分享！</div>
 
   <script>
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url) {
+      var u = String(url || '').trim();
+      if (/^https?:\/\//i.test(u)) return u;
+      return 'https://ekls9521436.github.io/';
+    }
+
     function sharePage() {
       var url = 'https://ekls9521436.github.io/';
       if (navigator.share) {
@@ -447,7 +464,7 @@
           return 'https://i.ytimg.com/vi/' + match[1] + '/hqdefault.jpg';
         }
       }
-      if (item.thumbnail && item.thumbnail.indexOf('http') === 0) return item.thumbnail;
+      if (item.thumbnail && /^https?:\/\//i.test(item.thumbnail)) return item.thumbnail;
       return FALLBACK_THUMB;
     }
 
@@ -456,17 +473,23 @@
       var html = '';
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
+        var safeLink = escapeHtml(sanitizeUrl(it.link));
+        var safeSource = escapeHtml(it.source || 'myhousing');
+        var safeBadge = escapeHtml(it.badge || '專欄');
+        var safeDate = escapeHtml(it.date || '');
+        var safeTitle = escapeHtml(it.title || '');
+        var safeThumb = escapeHtml(sanitizeUrl(it.thumb || FALLBACK_THUMB));
         html +=
-          '<a href="' + it.link + '" target="_blank" rel="noopener" class="feed-card">' +
+          '<a href="' + safeLink + '" target="_blank" rel="noopener" class="feed-card">' +
             '<div class="feed-thumb">' +
-              '<img src="' + it.thumb + '" referrerpolicy="no-referrer" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_THUMB + '\';">' +
+              '<img src="' + safeThumb + '" referrerpolicy="no-referrer" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + FALLBACK_THUMB + '\';">' +
             '</div>' +
             '<div class="feed-body">' +
               '<div class="feed-meta">' +
-                '<span class="feed-badge ' + it.source + '">' + it.badge + '</span>' +
-                '<span class="feed-date">' + it.date + '</span>' +
+                '<span class="feed-badge ' + safeSource + '">' + safeBadge + '</span>' +
+                '<span class="feed-date">' + safeDate + '</span>' +
               '</div>' +
-              '<div class="feed-title">' + it.title + '</div>' +
+              '<div class="feed-title">' + safeTitle + '</div>' +
             '</div>' +
           '</a>';
       }
