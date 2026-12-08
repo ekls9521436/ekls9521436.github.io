@@ -1,3 +1,54 @@
+這份行動名片網頁的整體結構、視覺配色（住商綠 `#006837` 搭配 `#73ae43`）、行動版版面配置以及動態 Feed 抓取與去重邏輯都非常完整且實用。
+
+先指出程式碼中一個**明顯的語法錯誤**，再提供針對 **SEO 與「CCLIN 搜尋曝光」** 的優化建議：
+
+---
+
+### 一、 程式碼修正重點（CSS 語法錯誤）
+
+在 `<style>` 區塊中，`box-sizing` 前面少了一個星號 `*`（寫成了 `- {` 而不是 `* {`）：
+
+```css
+/* 原文（會導致全域字體與 box-sizing 失效） */
+- {
+  box-sizing: border-box;
+  font-family: ...;
+}
+
+/* 修正後 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+```
+
+---
+
+### 二、 針對「CCLIN 搜尋能見度」的優化建議
+
+1. **調整 `<title>` 與 `<h1>` 的關鍵字權重順序**
+* 目前 `<title>` 是 `林佳麒 C.C.LIN｜住商不動產`，`<h1>` 是 `林佳麒 C.C.LIN｜Go找房`。
+* 建議在 `<title>` 開頭或明顯位置明確放入 `CCLIN` 與核心區域，例如：`CCLIN 林佳麒｜台北市中山區房仲・住商不動產`，讓搜尋引擎在比對 `CCLIN` + 房產／中山區時更直接關聯到這個頁面。
+
+
+2. **加強 JSON-LD 結構化資料的關聯性**
+* 您目前在 `RealEstateAgent` 的 `alternateName` 已經放入 `["CCLIN", "cclin", "C.C.LIN", "C.C. Lin", "小C", "Go找房"]`，這方向是對的。
+* 建議再加上 `knowsAbout`（例如 `["台北市中山區房地產", "合江街生活圈", "龍江路生活圈", "不動產稅務", "租賃法規"]）與 `description`，幫助搜尋引擎更清楚判斷這個 `CCLIN` 是「深耕中山區的房產顧問」，而不是其他同名帳號。
+
+
+3. **補充可被搜尋引擎索引的靜態文字內容**
+* 目前下方「小C房產筆記與影音」是靠 JavaScript 動態渲染（`feeds.json` 或 RSS），搜尋引擎爬蟲雖然能執行部分 JS，但若能將 `staticArticles` 或核心專欄／區域介紹直接寫在 HTML 靜態區塊中，對長尾關鍵字（如中山區買屋、行情試算、租金扣繳）的收錄會更穩定。
+
+
+
+---
+
+### 三、 整理後的完整 HTML 範例
+
+以下為修正 CSS 語法並強化 `<title>` 與 JSON-LD 結構化資料後的版本：
+
+```html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -6,14 +57,14 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>林佳麒 C.C.LIN｜住商不動產</title>
+  <title>CCLIN 林佳麒｜台北市中山區房仲・住商不動產</title>
   <link rel="canonical" href="https://ekls9521436.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23006837'/><text x='50' y='65' font-family='sans-serif' font-size='44' font-weight='bold' fill='white' text-anchor='middle'>CC</text></svg>">
-  <meta name="description" content="北市中山區房仲｜林佳麒 C.C.LIN（CCLIN / 小C）。深耕台北市中山區，陪你從看屋、算行情到談個好價格。中山區買賣交給小C，讓成家這件事變簡單。">
+  <meta name="description" content="台北市中山區房仲 CCLIN 林佳麒（C.C.LIN / 小C），任職於住商不動產建國民生加盟店。深耕合江、龍江生活圈與中山區不動產買賣、行情評估、租賃與稅務解析。">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="林佳麒 C.C.LIN｜住商不動產">
-  <meta property="og:title" content="林佳麒 C.C.LIN｜住商不動產｜Go找房">
+  <meta property="og:site_name" content="CCLIN 林佳麒｜住商不動產">
+  <meta property="og:title" content="CCLIN 林佳麒（林佳麒 C.C.LIN）｜台北市中山區房仲・Go找房">
   <meta property="og:description" content="深耕台北市中山區，陪你從看屋、算行情到談個好價格。中山區買賣交給小C，讓成家這件事變簡單。">
   <meta property="og:url" content="https://ekls9521436.github.io/">
   <meta property="og:image" content="https://ekls9521436.github.io/images/og-image.jpg">
@@ -30,7 +81,7 @@
       --muted: #555555;
       --border: #dce5df;
     }
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
@@ -264,10 +315,18 @@
     "@context": "https://schema.org",
     "@type": "RealEstateAgent",
     "@id": "https://ekls9521436.github.io/#agent",
-    "name": "林佳麒 C.C.LIN",
-    "alternateName": ["CCLIN", "cclin", "C.C.LIN", "C.C. Lin", "小C", "Go找房"],
+    "name": "CCLIN 林佳麒（林佳麒 C.C.LIN）",
+    "alternateName": ["CCLIN", "cclin", "C.C.LIN", "C.C. Lin", "C.C.佳麒", "小C", "Go找房"],
+    "description": "台北市中山區房仲 CCLIN 林佳麒，專注中山區不動產買賣、實價行情評估、租賃與稅務解析。",
     "jobTitle": "不動產經紀營業員",
     "identifier": "(108)登字第352811號",
+    "knowsAbout": [
+      "台北市中山區房地產",
+      "合江街生活圈",
+      "龍江路生活圈",
+      "不動產稅務與租金扣繳",
+      "房貸試算與購屋評估"
+    ],
     "worksFor": {
       "@type": "Organization",
       "name": "住商不動產 建國民生加盟店 / 豐陞不動產仲介經紀有限公司"
@@ -301,7 +360,7 @@
   <div class="container">
     <a href="https://www.myhousingex.com.tw/agents/8LXXWRGR" target="_blank" rel="noopener" style="text-decoration:none;">
       <div class="avatar-wrap">
-        <img src="https://ekls9521436.github.io/images/avatar.jpg" alt="林佳麒 C.C.LIN｜Go找房" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23006837%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22white%22 text-anchor='middle'>CC</text></svg>';">
+        <img src="https://ekls9521436.github.io/images/avatar.jpg" alt="CCLIN 林佳麒｜台北市中山區房仲・Go找房" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23006837%22/><text x=%2250%22 y=%2258%22 font-family=%22sans-serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22white%22 text-anchor='middle'>CC</text></svg>';">
       </div>
     </a>
 
@@ -402,7 +461,7 @@
       var url = 'https://ekls9521436.github.io/';
       if (navigator.share) {
         navigator.share({
-          title: '林佳麒 C.C.LIN (CCLIN)｜Go找房｜北市中山區房仲',
+          title: 'CCLIN 林佳麒（林佳麒 C.C.LIN）｜Go找房｜北市中山區房仲',
           text: '深耕台北市中山區，陪你從看屋、算行情到談個好價格。中山區買賣交給小C，讓成家這件事變簡單。',
           url: url
         }).catch(function(){});
@@ -591,3 +650,5 @@
   </script>
 </body>
 </html>
+
+```
