@@ -22,6 +22,7 @@
   <style>
     :root {
       --primary: #006837;
+      --primary-hover: #00522b;
       --primary-light: #e8f3ed;
       --accent-green: #73ae43;
       --accent-green-hover: #629936;
@@ -168,6 +169,11 @@
       box-shadow: 0 3px 10px rgba(115, 174, 67, 0.22);
     }
     .solid-btn:hover { background: var(--accent-green-hover); transform: translateY(-1px); }
+    .solid-btn.deep-btn {
+      background: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 104, 55, 0.28);
+    }
+    .solid-btn.deep-btn:hover { background: var(--primary-hover); }
     .solid-btn .btn-title { font-size: 15.5px; font-weight: 700; letter-spacing: 0.3px; }
     .solid-btn .btn-sub { font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
 
@@ -375,7 +381,7 @@
       <summary>
         <span class="tools-accordion-left">
           <span>🧮 便捷小工具</span>
-          <span class="tools-accordion-sub">（房貸／租金扣繳試算）</span>
+          <span class="tools-accordion-sub">（房貸／租金扣繳／常用網站）</span>
         </span>
         <span class="accordion-arrow">▼</span>
       </summary>
@@ -387,6 +393,10 @@
         <a href="https://ekls9521436.github.io/loan/" class="solid-btn">
           <span class="btn-title">房貸月付金即時試算表</span>
           <span class="btn-sub">便捷小工具</span>
+        </a>
+        <a href="https://ekls9521436.github.io/links/" class="solid-btn deep-btn">
+          <span class="btn-title">台北市房地產常用網站</span>
+          <span class="btn-sub">便捷小工具・官方查詢入口</span>
         </a>
       </div>
     </details>
