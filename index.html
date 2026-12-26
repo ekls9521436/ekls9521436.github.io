@@ -267,57 +267,73 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "台北中山區房仲推薦｜林佳麒 C.C.LIN",
-    "alternateName": ["林佳麒 C.C.LIN", "CCLIN 林佳麒", "Go找房"],
-    "url": "https://ekls9521436.github.io/"
-  }
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "@id": "https://ekls9521436.github.io/#agent",
-    "name": "CCLIN 林佳麒（林佳麒 C.C.LIN）",
-    "alternateName": ["CCLIN", "cclin", "C.C.LIN", "C.C. Lin", "C.C.佳麒", "小C", "Go找房"],
-    "description": "台北市中山區房仲 CCLIN 林佳麒，專注中山區不動產買賣、實價行情評估、租賃與稅務解析。",
-    "jobTitle": "不動產經紀營業員",
-    "identifier": "(108)登字第352811號",
-    "priceRange": "房仲服務諮詢",
-    "knowsAbout": [
-      "台北市中山區房地產",
-      "合江街生活圈",
-      "龍江路生活圈",
-      "不動產稅務與租金扣繳",
-      "房貸試算與購屋評估"
-    ],
-    "worksFor": {
-      "@type": "Organization",
-      "name": "住商不動產 建國民生加盟店 / 豐陞不動產仲介經紀有限公司"
-    },
-    "areaServed": {
-      "@type": "AdministrativeArea",
-      "name": "台北市中山區"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "TW",
-      "addressLocality": "中山區",
-      "addressRegion": "台北市",
-      "streetAddress": "建國北路二段107號",
-      "postalCode": "104"
-    },
-    "telephone": "+886-968-783-477",
-    "url": "https://ekls9521436.github.io/",
-    "image": "https://ekls9521436.github.io/images/avatar.jpg",
-    "sameAs": [
-      "https://www.instagram.com/cclin_realty",
-      "https://www.facebook.com/cclin.realty",
-      "https://www.youtube.com/@cclin_realty",
-      "https://vocus.cc/salon/cclin_realty",
-      "https://www.myhousingex.com.tw/agents/8LXXWRGR",
-      "https://e68.hbhousing.com.tw/index.php?page=1&broker=A813A068#House_List"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://ekls9521436.github.io/#person",
+        "name": "林佳麒",
+        "alternateName": ["C.C.LIN", "CCLIN", "cclin", "C.C. Lin", "小C", "Go找房"],
+        "jobTitle": "不動產經紀營業員",
+        "description": "深耕台北市中山區的全職不動產經紀人員，具備7年以上從業經驗，住展找房 PRO 認證，2026年專業觀點獲新聞引用。專注中山區買賣、社區行情與價格分析、產權與繼承、地政稅務與租賃服務。",
+        "identifier": {
+          "@type": "PropertyValue",
+          "name": "不動產經紀營業員登錄證號",
+          "value": "(108)登字第352811號"
+        },
+        "knowsAbout": [
+          "台北市中山區房地產",
+          "合江街生活圈",
+          "龍江路生活圈",
+          "中古屋買賣與租賃",
+          "社區行情與價格分析",
+          "產權與繼承",
+          "地政稅務與租金扣繳",
+          "都市更新",
+          "房貸試算與購屋評估"
+        ],
+        "worksFor": {
+          "@type": "RealEstateAgent",
+          "@id": "https://ekls9521436.github.io/#agent",
+          "name": "住商不動產 建國民生加盟店 / 豐陞不動產仲介經紀有限公司",
+          "telephone": "+886-968-783-477",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "TW",
+            "addressRegion": "台北市",
+            "addressLocality": "中山區",
+            "streetAddress": "建國北路二段107號",
+            "postalCode": "104"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "台北市中山區"
+          }
+        },
+        "url": "https://ekls9521436.github.io/",
+        "image": "https://ekls9521436.github.io/images/avatar.jpg",
+        "sameAs": [
+          "https://www.myhousingex.com.tw/agents/8LXXWRGR",
+          "https://vocus.cc/salon/cclin_realty",
+          "https://e68.hbhousing.com.tw/index.php?page=1&broker=A813A068#House_List",
+          "https://www.youtube.com/@cclin_realty",
+          "https://www.instagram.com/cclin_realty",
+          "https://www.facebook.com/cclin.realty"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ekls9521436.github.io/#website",
+        "url": "https://ekls9521436.github.io/",
+        "name": "CCLIN 林佳麒｜台北市中山區房仲・住商不動產",
+        "alternateName": ["林佳麒 C.C.LIN", "Go找房"],
+        "author": {
+          "@id": "https://ekls9521436.github.io/#person"
+        },
+        "about": {
+          "@id": "https://ekls9521436.github.io/#person"
+        },
+        "inLanguage": "zh-TW"
+      }
     ]
   }
   </script>
